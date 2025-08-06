@@ -1,0 +1,773 @@
+<textarea value={newPost} onChange={(e) => setNewPost(e.target.value)} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 focus:border-cyan-500 focus:outline-none h-32 resize-none" placeholder="Share what's happening tonight... 🎉" />
+              <div className="flex gap-2 text-sm text-gray-400">
+                <button className="flex items-center gap-1 hover:text-cyan-400">📍 Add Location</button>
+                <button className="flex items-center gap-1 hover:text-cyan-400">📸 Add Photo</button>
+                <button className="flex items-center gap-1 hover:text-cyan-400">🏷️ Tag Friends</button>
+              </div>
+            </div>
+            <button onClick={addNewPost} disabled={!newPost.trim()} className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-lg font-medium mt-6 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">Post 🚀</button>
+          </div>
+        </div>
+      )}
+
+      {showContactsModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" onClick={() => setShowContactsModal(false)}>
+          <div className="bg-gray-900 rounded-2xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-white">Connect with Friends</h2>
+              <button onClick={() => setShowContactsModal(false)} className="bg-gray-800 hover:bg-gray-700 text-white p-2 rounded-full transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+            <div className="text-center mb-6">
+              <div className="text-6xl mb-4">📱</div>
+              <h3 className="text-xl font-bold text-white mb-2">Find Your Party Crew</h3>
+              <p className="text-gray-400">Allow WTM to access your contacts to find friends who are already using the app and see what parties they're going to.</p>
+            </div>
+            <div className="bg-gray-800 rounded-lg p-4 mb-6">
+              <h4 className="text-white font-medium mb-2">What you'll get:</h4>
+              <ul className="text-gray-300 text-sm space-y-1">
+                <li>• See which friends are going to parties</li>
+                <li>• Get invited to exclusive friend events</li>
+                <li>• Share your party plans with friends</li>
+                <li>• Find new parties through friend recommendations</li>
+              </ul>
+            </div>
+            <div className="flex gap-3">
+              <button onClick={() => { setContactsAllowed(false); setShowContactsModal(false); }} className="flex-1 bg-gray-700 text-white py-3 rounded-lg font-medium">Not Now</button>
+              <button onClick={() => { setContactsAllowed(true); setShowContactsModal(false); }} className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-lg font-medium shadow-lg">Allow Contacts</button>
+            </div>
+            <p className="text-xs text-gray-500 text-center mt-4">Your contacts are kept private and secure. You can change this setting anytime.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default WTMApp;              <button onClick={() => setShowSignIn(true)} className="bg-gradient-to-r from-cyan-500 to-blue-500 px-6 py-2 rounded-full font-medium shadow-lg">
+                Sign In
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+      
+      <div className="flex bg-gray-900 border-b border-gray-800">
+        {userType === 'promoter' ? (
+          <>
+            <button onClick={() => setCurrentView('dashboard')} className={`flex-1 py-3 px-4 ${currentView === 'dashboard' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>📊 Dashboard</button>
+            <button onClick={() => setCurrentView('feed')} className={`flex-1 py-3 px-4 ${currentView === 'feed' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>🔥 All Events</button>
+            <button onClick={() => setCurrentView('analytics')} className={`flex-1 py-3 px-4 ${currentView === 'analytics' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>📈 Analytics</button>
+          </>
+        ) : (
+          <>
+            <button onClick={() => setCurrentView('feed')} className={`flex-1 py-3 px-4 ${currentView === 'feed' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>🔥 Hot Tonight</button>
+            <button onClick={() => setCurrentView('map')} className={`flex-1 py-3 px-4 ${currentView === 'map' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>🗺️ Heat Map</button>
+            <button onClick={() => setCurrentView('friends')} className={`flex-1 py-3 px-4 ${currentView === 'friends' ? 'bg-gradient-to-r from-cyan-500 to-blue-500' : ''}`}>👥 Friends</button>
+          </>
+        )}
+      </div>
+      
+      <div className="p-4">
+        {userType === 'promoter' && currentView === 'dashboard' && <PromoterDashboard />}
+        
+        {userType === 'promoter' && currentView === 'analytics' && (
+          <div className="text-center py-20">
+            <div className="text-6xl mb-4">📈</div>
+            <h2 className="text-2xl font-bold mb-2">Advanced Analytics</h2>
+            <p className="text-gray-400">Detailed event performance, customer insights, and revenue analytics</p>
+            <p className="text-sm text-cyan-400 mt-4">Coming soon...</p>
+          </div>
+        )}
+        
+        {currentView === 'feed' && (
+          <div>
+            <div className="flex gap-2 mb-4 overflow-x-auto">
+              <button className="bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-full whitespace-nowrap shadow-lg">All</button>
+              <button className="bg-gray-800 px-4 py-2 rounded-full whitespace-nowrap hover:bg-gray-700 transition-colors">EDM</button>
+              <button className="bg-gray-800 px-4 py-2 rounded-full whitespace-nowrap hover:bg-gray-700 transition-colors">Hip-Hop</button>
+              <button className="bg-gray-800 px-4 py-2 rounded-full whitespace-nowrap hover:bg-gray-700 transition-colors">Reggaeton</button>
+              <button className="bg-gray-800 px-4 py-2 rounded-full whitespace-nowrap hover:bg-gray-700 transition-colors">House</button>
+            </div>
+            {parties.sort((a, b) => b.heatLevel - a.heatLevel).map(party => (
+              userType === 'promoter' && party.ticketsSold !== undefined ? 
+                <PromoterCard key={party.id} party={party} /> :
+                <PartyCard key={party.id} party={party} />
+            ))}
+          </div>
+        )}
+        
+        {currentView === 'map' && (
+          <div className="relative">
+            <div className="mb-4">
+              <h2 className="text-xl font-bold text-white mb-2">Live Heat Map - El Paso</h2>
+              <p className="text-gray-400 text-sm">Tap any location to see party details</p>
+            </div>
+            <div className="bg-gray-800 rounded-2xl overflow-hidden h-96 relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+                <svg className="absolute inset-0 w-full h-full opacity-20">
+                  <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#4B5563" strokeWidth="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+                <div className="absolute top-16 left-20 w-16 h-16 bg-red-500 rounded-full opacity-70 animate-pulse">
+                  <div className="absolute inset-2 bg-red-400 rounded-full opacity-80"></div>
+                  <div className="absolute inset-4 bg-red-300 rounded-full"></div>
+                </div>
+                <div className="absolute top-32 right-24 w-12 h-12 bg-orange-500 rounded-full opacity-60 animate-pulse">
+                  <div className="absolute inset-2 bg-orange-400 rounded-full opacity-80"></div>
+                </div>
+                <div className="absolute bottom-20 left-16 w-14 h-14 bg-yellow-500 rounded-full opacity-50 animate-pulse">
+                  <div className="absolute inset-2 bg-yellow-400 rounded-full opacity-70"></div>
+                </div>
+                <div className="absolute bottom-32 right-20 w-10 h-10 bg-green-500 rounded-full opacity-40 animate-pulse">
+                  <div className="absolute inset-2 bg-green-400 rounded-full"></div>
+                </div>
+                
+                <div className="absolute top-16 left-20">
+                  <button onClick={() => setSelectedParty(parties[0])} className="relative group">
+                    <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-red-500 shadow-lg hover:scale-110 transition-transform">
+                      <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a8b?w=64&h=64&fit=crop&crop=center" alt="Club Elevate" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg">95°</div>
+                  </button>
+                  <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-90 text-white px-3 py-1 rounded-lg text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="font-bold">Club Elevate</div>
+                    <div className="text-purple-300">NEON NIGHTS • 234 going</div>
+                  </div>
+                </div>
+                
+                <div className="absolute top-32 right-24">
+                  <button onClick={() => setSelectedParty(parties[1])} className="relative group">
+                    <div className="w-14 h-14 rounded-full overflow-hidden border-4 border-orange-500 shadow-lg hover:scale-110 transition-transform">
+                      <img src="https://images.unsplash.com/photo-1574391884720-bbc351b1ad84?w=56&h=56&fit=crop&crop=center" alt="Fuego Lounge" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg">88°</div>
+                  </button>
+                </div>
+                
+                <div className="absolute bottom-32 right-20">
+                  <button onClick={() => setSelectedParty(parties[2])} className="relative group">
+                    <div className="w-15 h-15 rounded-full overflow-hidden border-4 border-yellow-500 shadow-lg hover:scale-110 transition-transform">
+                      <img src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=60&h=60&fit=crop&crop=center" alt="The Underground" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center text-xs font-bold text-black shadow-lg">92°</div>
+                  </button>
+                </div>
+                
+                <div className="absolute bottom-20 left-16">
+                  <button onClick={() => setSelectedParty(parties[3])} className="relative group">
+                    <div className="w-12 h-12 rounded-full overflow-hidden border-4 border-green-500 shadow-lg hover:scale-110 transition-transform">
+                      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=48&h=48&fit=crop&crop=center" alt="Sky Bar" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg">78°</div>
+                  </button>
+                </div>
+                
+                <div className="absolute top-4 left-4 text-white text-xs font-medium opacity-60">Downtown El Paso</div>
+                <div className="absolute top-4 right-4 text-white text-xs font-medium opacity-60">UTEP Area</div>
+                <div className="absolute bottom-4 left-4 text-white text-xs font-medium opacity-60">Westside</div>
+                <div className="absolute bottom-4 right-4 text-white text-xs font-medium opacity-60">East El Paso</div>
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-green-500 via-white to-red-500 opacity-30"></div>
+                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-xs opacity-40">🇲🇽 Border</div>
+              </div>
+            </div>
+            <div className="mt-4 bg-gray-800 rounded-lg p-4">
+              <h3 className="text-white font-medium mb-3">Heat Levels</h3>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2"><div className="w-4 h-4 bg-red-500 rounded-full"></div><span className="text-white">90°+ Fire</span></div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 bg-orange-500 rounded-full"></div><span className="text-white">80-89° Hot</span></div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 bg-yellow-500 rounded-full"></div><span className="text-white">70-79° Warm</span></div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 bg-green-500 rounded-full"></div><span className="text-white">60-69° Cool</span></div>
+              </div>
+            </div>
+            <div className="mt-4 flex gap-2">
+              <button className="bg-cyan-600 px-4 py-2 rounded-lg text-white font-medium flex-1">📍 Current Location</button>
+              <button className="bg-gray-800 px-4 py-2 rounded-lg text-white font-medium flex-1">🔄 Refresh Heat</button>
+            </div>
+          </div>
+        )}
+        
+        {currentView === 'friends' && (
+          <div>
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold text-white">Friends Activity</h2>
+              <div className="flex gap-2">
+                {!contactsAllowed && (
+                  <button onClick={() => setShowContactsModal(true)} className="bg-blue-600 px-3 py-1 rounded-full text-sm font-medium">📱 Connect</button>
+                )}
+                <button onClick={() => setShowAddPost(true)} className="bg-gradient-to-r from-cyan-500 to-blue-500 p-2 rounded-full shadow-lg">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                </button>
+              </div>
+            </div>
+            <div className="space-y-4">
+              {friendPosts.map(post => (
+                <div key={post.id} className="bg-gray-900 rounded-2xl p-4 border border-gray-800">
+                  <div className="flex items-center mb-3">
+                    <img src={post.avatar} alt={post.username} className="w-10 h-10 rounded-full mr-3" />
+                    <div className="flex-1">
+                      <h4 className="text-white font-medium">{post.username}</h4>
+                      <p className="text-gray-400 text-sm">{post.time}</p>
+                    </div>
+                    {post.location && (
+                      <div className="bg-purple-600 px-2 py-1 rounded-full text-xs text-white">📍 {post.location}</div>
+                    )}
+                  </div>
+                  <p className="text-white mb-3">{post.content}</p>
+                  <div className="flex items-center gap-4 text-gray-400 text-sm">
+                    <button className="flex items-center gap-1 hover:text-red-400 transition-colors">❤️ {post.likes}</button>
+                    <button className="flex items-center gap-1 hover:text-blue-400 transition-colors">💬 {post.comments}</button>
+                    <button className="flex items-center gap-1 hover:text-green-400 transition-colors">🔄 Share</button>
+                  </div>
+                </div>
+              ))}
+              {friendPosts.length === 0 && (
+                <div className="text-center py-12">
+                  <div className="text-6xl mb-4">👥</div>
+                  <h3 className="text-xl font-bold text-white mb-2">No friend activity yet</h3>
+                  <p className="text-gray-400 mb-4">{contactsAllowed ? "Your friends haven't posted anything yet. Be the first to share!" : "Connect your contacts to see what your friends are up to!"}</p>
+                  {!contactsAllowed && (
+                    <button onClick={() => setShowContactsModal(true)} className="bg-gradient-to-r from-cyan-500 to-blue-500 px-6 py-2 rounded-full font-medium shadow-lg">Connect with Friends</button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+      
+      {/* MODALS */}
+      {showSignIn && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" onClick={() => setShowSignIn(false)}>
+          <div className="bg-gray-900 rounded-2xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-white">{signInMode === 'signin' ? 'Sign In' : 'Join WTM'}</h2>
+              <button onClick={() => setShowSignIn(false)} className="bg-gray-800 hover:bg-gray-700 text-white p-2 rounded-full transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+            <div className="space-y-4">
+              {authError && (
+                <div className="bg-red-900 bg-opacity-50 border border-red-500 text-red-200 p-3 rounded-lg text-sm">{authError}</div>
+              )}
+              {signInMode === 'signup' && (
+                <div>
+                  <label className="block text-white font-medium mb-2">Username</label>
+                  <input type="text" value={userData.username} onChange={(e) => setUserData({...userData, username: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 focus:border-cyan-500 focus:outline-none" placeholder="Your username" disabled={authLoading} />
+                </div>
+              )}
+              <div>
+                <label className="block text-white font-medium mb-2">Email</label>
+                <input type="email" value={userData.email} onChange={(e) => setUserData({...userData, email: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 focus:border-cyan-500 focus:outline-none" placeholder="your@email.com" disabled={authLoading} />
+              </div>
+              <div>
+                <label className="block text-white font-medium mb-2">Password</label>
+                <input type="password" value={userData.password} onChange={(e) => setUserData({...userData, password: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 focus:border-cyan-500 focus:outline-none" placeholder="••••••••" disabled={authLoading} />
+              </div>
+              {signInMode === 'signup' && (
+                <div>
+                  <label className="block text-white font-medium mb-2">Account Type</label>
+                  <div className="flex gap-3">
+                    <button onClick={() => setUserData({...userData, accountType: 'party-goer'})} className={`flex-1 p-3 rounded-lg border-2 transition-all ${userData.accountType === 'party-goer' ? 'border-cyan-500 bg-cyan-500 bg-opacity-20 text-white' : 'border-gray-700 bg-gray-800 text-gray-300'}`}>
+                      <div className="text-2xl mb-1">🎉</div><div className="font-medium">Party-Goer</div><div className="text-xs opacity-75">Find parties</div>
+                    </button>
+                    <button onClick={() => setUserData({...userData, accountType: 'promoter'})} className={`flex-1 p-3 rounded-lg border-2 transition-all ${userData.accountType === 'promoter' ? 'border-blue-500 bg-blue-500 bg-opacity-20 text-white' : 'border-gray-700 bg-gray-800 text-gray-300'}`}>
+                      <div className="text-2xl mb-1">🎪</div><div className="font-medium">Promoter</div><div className="text-xs opacity-75">Host events</div>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+            <button onClick={signInMode === 'signin' ? handleSignIn : handleSignUp} disabled={authLoading || !userData.email || !userData.password || (signInMode === 'signup' && !userData.username)} className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-full font-medium mt-6 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg">
+              {authLoading ? (
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  {signInMode === 'signin' ? 'Signing In...' : 'Creating Account...'}
+                </div>
+              ) : (
+                <span>{signInMode === 'signin' ? 'Sign In' : 'Create Account'} 🚀</span>
+              )}
+            </button>
+            <div className="text-center mt-4">
+              <button onClick={() => { setSignInMode(signInMode === 'signin' ? 'signup' : 'signin'); setAuthError(''); }} className="text-cyan-400 hover:text-cyan-300 transition-colors" disabled={authLoading}>
+                {signInMode === 'signin' ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showAddEvent && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" onClick={() => setShowAddEvent(false)}>
+          <div className="bg-gray-900 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-white">Add New Event</h2>
+              <button onClick={() => setShowAddEvent(false)} className="bg-gray-800 hover:bg-gray-700 text-white p-2 rounded-full transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+            <div className="space-y-4">
+              <div><label className="block text-white font-medium mb-2">Event Name *</label><input type="text" value={newEvent.name} onChange={(e) => setNewEvent({...newEvent, name: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="NEON NIGHTS" /></div>
+              <div><label className="block text-white font-medium mb-2">Venue *</label><input type="text" value={newEvent.venue} onChange={(e) => setNewEvent({...newEvent, venue: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="Club Elevate" /></div>
+              <div><label className="block text-white font-medium mb-2">Genre</label><select value={newEvent.genre} onChange={(e) => setNewEvent({...newEvent, genre: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700"><option value="EDM">EDM</option><option value="Hip-Hop">Hip-Hop</option><option value="Reggaeton">Reggaeton</option><option value="House">House</option><option value="Pop">Pop</option><option value="Latin">Latin</option><option value="R&B">R&B</option></select></div>
+              <div className="grid grid-cols-2 gap-4">
+                <div><label className="block text-white font-medium mb-2">Start Time</label><input type="text" value={newEvent.startTime} onChange={(e) => setNewEvent({...newEvent, startTime: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="10:00 PM" /></div>
+                <div><label className="block text-white font-medium mb-2">End Time</label><input type="text" value={newEvent.endTime} onChange={(e) => setNewEvent({...newEvent, endTime: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="3:00 AM" /></div>
+              </div>
+              <div><label className="block text-white font-medium mb-2">Cover Charge ($)</label><input type="number" value={newEvent.coverCharge} onChange={(e) => setNewEvent({...newEvent, coverCharge: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="25" /></div>
+              <div><label className="block text-white font-medium mb-2">DJ/Artist</label><input type="text" value={newEvent.dj} onChange={(e) => setNewEvent({...newEvent, dj: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="DJ Pulse" /></div>
+              <div><label className="block text-white font-medium mb-2">Drink Specials</label><input type="text" value={newEvent.drinks} onChange={(e) => setNewEvent({...newEvent, drinks: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="2-for-1 drinks until midnight" /></div>
+              <div><label className="block text-white font-medium mb-2">Description</label><textarea value={newEvent.description} onChange={(e) => setNewEvent({...newEvent, description: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 h-24" placeholder="Biggest EDM night in the city! 🔥" /></div>
+              <div><label className="block text-white font-medium mb-2">Event Image URL</label><input type="url" value={newEvent.image} onChange={(e) => setNewEvent({...newEvent, image: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="https://..." /></div>
+              {userType === 'promoter' && (
+                <>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div><label className="block text-white font-medium mb-2">Capacity</label><input type="number" value={newEvent.capacity || ''} onChange={(e) => setNewEvent({...newEvent, capacity: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="200" /></div>
+                    <div><label className="block text-white font-medium mb-2">Tickets Available</label><input type="number" value={newEvent.ticketsAvailable || ''} onChange={(e) => setNewEvent({...newEvent, ticketsAvailable: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="180" /></div>
+                  </div>
+                  <div><label className="block text-white font-medium mb-2">Venue Address</label><input type="text" value={newEvent.address || ''} onChange={(e) => setNewEvent({...newEvent, address: e.target.value})} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700" placeholder="123 Main St, El Paso, TX 79901" /></div>
+                </>
+              )}
+            </div>
+            <div className="flex gap-3 mt-6">
+              <button onClick={() => setShowAddEvent(false)} className="flex-1 bg-gray-700 text-white py-3 rounded-lg font-medium">Cancel</button>
+              <button onClick={addNewEvent} disabled={!newEvent.name || !newEvent.venue} className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">Add Event 🎉</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showAddPost && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" onClick={() => setShowAddPost(false)}>
+          <div className="bg-gray-900 rounded-2xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-white">What's the move?</h2>
+              <button onClick={() => setShowAddPost(false)} className="bg-gray-800 hover:bg-gray-700 text-white p-2 rounded-full transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+            <div className="space-y-4">
+              <textarea value={newPost} onChange={(e) => setNewPost(e.target.value)} className="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-700 focus:border-cyan-500 focus:outlineimport React, { useState, useEffect } from 'react';
+import { MapPin, Users, Clock, DollarSign, Music, Heart, Share2, Navigation } from 'lucide-react';
+
+// Firebase configuration and initialization
+const firebaseConfig = {
+  // In a real app, these would be environment variables
+  apiKey: "demo-api-key",
+  authDomain: "wtm-party-app.firebaseapp.com",
+  projectId: "wtm-party-app",
+  storageBucket: "wtm-party-app.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef123456"
+};
+
+// Mock Firebase Auth functions for demo
+const mockFirebaseAuth = {
+  signInWithEmailAndPassword: async (email, password) => {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    if (!email || !password) throw new Error('Email and password are required');
+    if (!email.includes('@')) throw new Error('Invalid email format');
+    if (password.length < 6) throw new Error('Password must be at least 6 characters');
+    return {
+      user: { uid: 'mock-user-123', email: email, displayName: email.split('@')[0] }
+    };
+  },
+  createUserWithEmailAndPassword: async (email, password) => {
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    if (!email || !password) throw new Error('Email and password are required');
+    if (!email.includes('@')) throw new Error('Invalid email format');
+    if (password.length < 6) throw new Error('Password must be at least 6 characters');
+    return {
+      user: { uid: 'mock-user-' + Date.now(), email: email, displayName: email.split('@')[0] }
+    };
+  },
+  signOut: async () => {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return true;
+  }
+};
+
+const WTMApp = () => {
+  const [currentView, setCurrentView] = useState('feed');
+  const [selectedParty, setSelectedParty] = useState(null);
+  const [userLocation, setUserLocation] = useState('Downtown');
+  const [userType, setUserType] = useState('party-goer');
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
+  const [signInMode, setSignInMode] = useState('signin');
+  const [showAddPost, setShowAddPost] = useState(false);
+  const [showContactsModal, setShowContactsModal] = useState(false);
+  const [contactsAllowed, setContactsAllowed] = useState(false);
+  const [newPost, setNewPost] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [currentUser, setCurrentUser] = useState(null);
+  const [userData, setUserData] = useState({
+    username: '', email: '', password: '', accountType: 'party-goer'
+  });
+  const [newEvent, setNewEvent] = useState({
+    name: '', venue: '', genre: 'EDM', coverCharge: '', startTime: '', endTime: '',
+    description: '', dj: '', drinks: '', image: '', capacity: '', address: ''
+  });
+  const [friendPosts, setFriendPosts] = useState([
+    {
+      id: 1, username: 'Sarah_M',
+      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face',
+      time: '23m ago', content: 'At Club Elevate rn and it\'s absolutely INSANE! 🔥🔥 DJ Pulse is killing it!',
+      location: 'Club Elevate', likes: 12, comments: 3
+    },
+    {
+      id: 2, username: 'Mike_Party',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face',
+      time: '1h ago', content: 'Who\'s hitting up Fuego Lounge tonight? The reggaeton lineup looks fire 🌶️',
+      location: 'Fuego Lounge', likes: 8, comments: 5
+    },
+    {
+      id: 3, username: 'Jessica_EP',
+      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face',
+      time: '2h ago', content: 'Pre-gaming before The Underground! Who else is going to Hip Hop Heaven? 🎤',
+      location: null, likes: 15, comments: 7
+    }
+  ]);
+
+  const [parties, setParties] = useState([
+    {
+      id: 1, name: "NEON NIGHTS", venue: "Club Elevate",
+      image: "https://images.unsplash.com/photo-1566737236500-c8ac43014a8b?w=400&h=300&fit=crop",
+      heatLevel: 95, attendees: 234, genre: "EDM", coverCharge: 25, distance: "0.3 mi",
+      startTime: "10:00 PM", endTime: "3:00 AM", description: "Biggest EDM night in the city! 🔥",
+      dj: "DJ Pulse", drinks: "2-for-1 drinks until midnight", liked: false,
+      friendsGoing: ["Sarah", "Mike", "Jessica"]
+    },
+    {
+      id: 2, name: "LATIN HEAT", venue: "Fuego Lounge",
+      image: "https://images.unsplash.com/photo-1574391884720-bbc351b1ad84?w=400&h=300&fit=crop",
+      heatLevel: 88, attendees: 187, genre: "Reggaeton", coverCharge: 20, distance: "0.7 mi",
+      startTime: "9:00 PM", endTime: "2:00 AM", description: "Best reggaeton vibes in town 🌶️",
+      dj: "DJ Carlos", drinks: "$5 mojitos all night", liked: true,
+      friendsGoing: ["Alex", "Maria"], ticketsSold: 156, capacity: 250, revenue: 3120,
+      reservations: 12, bottleService: 8, address: "123 Mesa St, El Paso, TX 79901"
+    },
+    {
+      id: 3, name: "HIP HOP HEAVEN", venue: "The Underground",
+      image: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=400&h=300&fit=crop",
+      heatLevel: 92, attendees: 156, genre: "Hip-Hop", coverCharge: 15, distance: "1.2 mi",
+      startTime: "10:30 PM", endTime: "3:30 AM", description: "Where the beats never stop 🎤",
+      dj: "DJ Supreme", drinks: "Bottle service specials", liked: false,
+      friendsGoing: ["Tyler", "Zoe", "Jordan", "Casey"]
+    },
+    {
+      id: 4, name: "ROOFTOP RAVE", venue: "Sky Bar",
+      image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=300&fit=crop",
+      heatLevel: 78, attendees: 98, genre: "House", coverCharge: 30, distance: "2.1 mi",
+      startTime: "11:00 PM", endTime: "4:00 AM", description: "City views + deep house = perfect night ✨",
+      dj: "DJ Luna", drinks: "Craft cocktail specials", liked: false,
+      friendsGoing: ["Emma"], ticketsSold: 89, capacity: 150, revenue: 2670,
+      reservations: 6, bottleService: 4, address: "456 Downtown Plaza, El Paso, TX 79902"
+    }
+  ]);
+
+  const [promoterStats, setPromoterStats] = useState({
+    totalRevenue: 15680, totalTicketsSold: 567, avgCapacity: 78,
+    topEvent: "LATIN HEAT", weeklyGrowth: 12.5
+  });
+
+  const getHeatColor = (level) => {
+    if (level >= 90) return 'from-red-500 to-orange-500';
+    if (level >= 80) return 'from-orange-500 to-yellow-500';
+    if (level >= 70) return 'from-yellow-500 to-green-500';
+    return 'from-green-500 to-blue-500';
+  };
+
+  const toggleLike = (partyId) => {
+    setParties(parties.map(party => 
+      party.id === partyId ? { ...party, liked: !party.liked } : party
+    ));
+  };
+
+  const addNewEvent = () => {
+    if (!newEvent.name || !newEvent.venue) return;
+    const event = {
+      id: parties.length + 1, name: newEvent.name.toUpperCase(), venue: newEvent.venue,
+      image: newEvent.image || "https://images.unsplash.com/photo-1571266028243-d220c9a93d9a?w=400&h=300&fit=crop",
+      heatLevel: Math.floor(Math.random() * 30) + 60, attendees: Math.floor(Math.random() * 50) + 10,
+      genre: newEvent.genre, coverCharge: parseInt(newEvent.coverCharge) || 0,
+      distance: (Math.random() * 3 + 0.1).toFixed(1) + " mi", startTime: newEvent.startTime || "10:00 PM",
+      endTime: newEvent.endTime || "3:00 AM", description: newEvent.description || "Come party with us! 🎉",
+      dj: newEvent.dj || "DJ TBA", drinks: newEvent.drinks || "Drink specials available",
+      liked: false, friendsGoing: [],
+      ...(userType === 'promoter' && {
+        ticketsSold: 0, capacity: parseInt(newEvent.capacity) || 100, revenue: 0,
+        reservations: 0, bottleService: 0, address: newEvent.address || "El Paso, TX"
+      })
+    };
+    setParties([event, ...parties]);
+    setNewEvent({ name: '', venue: '', genre: 'EDM', coverCharge: '', startTime: '', endTime: '', description: '', dj: '', drinks: '', image: '', capacity: '', address: '' });
+    setShowAddEvent(false);
+  };
+
+  const handleSignIn = async () => {
+    if (!userData.email || !userData.password) { setAuthError('Please fill in all fields'); return; }
+    setAuthLoading(true); setAuthError('');
+    try {
+      const result = await mockFirebaseAuth.signInWithEmailAndPassword(userData.email, userData.password);
+      setCurrentUser(result.user); setIsSignedIn(true); setUserType(userData.accountType); setShowSignIn(false);
+      setUserData({ username: '', email: '', password: '', accountType: 'party-goer' });
+    } catch (error) { setAuthError(error.message); } finally { setAuthLoading(false); }
+  };
+
+  const handleSignUp = async () => {
+    if (!userData.username || !userData.email || !userData.password) { setAuthError('Please fill in all fields'); return; }
+    setAuthLoading(true); setAuthError('');
+    try {
+      const result = await mockFirebaseAuth.createUserWithEmailAndPassword(userData.email, userData.password);
+      setCurrentUser({ ...result.user, displayName: userData.username }); setIsSignedIn(true);
+      setUserType(userData.accountType); setShowSignIn(false);
+      setUserData({ username: '', email: '', password: '', accountType: 'party-goer' });
+    } catch (error) { setAuthError(error.message); } finally { setAuthLoading(false); }
+  };
+
+  const handleSignOut = async () => {
+    setAuthLoading(true);
+    try {
+      await mockFirebaseAuth.signOut(); setCurrentUser(null); setIsSignedIn(false);
+      setUserType('party-goer'); setCurrentView('feed');
+    } catch (error) { console.error('Sign out failed:', error); } finally { setAuthLoading(false); }
+  };
+
+  const addNewPost = () => {
+    if (!newPost.trim()) return;
+    const post = {
+      id: friendPosts.length + 1, username: currentUser?.displayName || 'You',
+      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face',
+      time: 'now', content: newPost, location: null, likes: 0, comments: 0
+    };
+    setFriendPosts([post, ...friendPosts]); setNewPost(''); setShowAddPost(false);
+  };
+
+  const PartyCard = ({ party }) => (
+    <div className="bg-gray-900 rounded-2xl overflow-hidden mb-4 border border-gray-800">
+      <div className="relative">
+        <img src={party.image} alt={party.name} className="w-full h-48 object-cover" />
+        <div className={`absolute top-3 right-3 bg-gradient-to-r ${getHeatColor(party.heatLevel)} px-3 py-1 rounded-full`}>
+          <span className="text-white font-bold text-sm">{party.heatLevel}°</span>
+        </div>
+        <button onClick={() => toggleLike(party.id)} className="absolute top-3 left-3 bg-black bg-opacity-50 p-2 rounded-full">
+          <Heart className={`w-5 h-5 ${party.liked ? 'text-red-500 fill-current' : 'text-white'}`} />
+        </button>
+      </div>
+      <div className="p-4">
+        <div className="flex justify-between items-start mb-2">
+          <div>
+            <h3 className="text-white font-bold text-lg">{party.name}</h3>
+            <p className="text-gray-400">{party.venue}</p>
+          </div>
+          <span className="bg-cyan-600 text-white px-2 py-1 rounded text-sm font-medium">{party.genre}</span>
+        </div>
+        <p className="text-gray-300 mb-3">{party.description}</p>
+        <div className="flex flex-wrap gap-3 mb-3 text-sm">
+          <div className="flex items-center text-gray-400"><Users className="w-4 h-4 mr-1" />{party.attendees} going</div>
+          <div className="flex items-center text-gray-400"><MapPin className="w-4 h-4 mr-1" />{party.distance}</div>
+          <div className="flex items-center text-gray-400"><Clock className="w-4 h-4 mr-1" />{party.startTime}</div>
+          <div className="flex items-center text-gray-400"><DollarSign className="w-4 h-4 mr-1" />${party.coverCharge}</div>
+        </div>
+        <div className="flex items-center mb-3">
+          <Music className="w-4 h-4 text-cyan-400 mr-2" />
+          <span className="text-white text-sm">{party.dj}</span>
+        </div>
+        <div className="text-green-400 text-sm mb-3">🍹 {party.drinks}</div>
+        {party.friendsGoing.length > 0 && (
+          <div className="text-blue-400 text-sm mb-4">
+            👥 {party.friendsGoing.slice(0, 2).join(', ')} 
+            {party.friendsGoing.length > 2 && ` +${party.friendsGoing.length - 2} more`} going
+          </div>
+        )}
+        <div className="flex gap-2">
+          <button onClick={() => setSelectedParty(party)} className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-2 px-4 rounded-lg font-medium shadow-lg">
+            Get Details
+          </button>
+          <button className="bg-gray-800 text-white p-2 rounded-lg hover:bg-gray-700 transition-colors"><Share2 className="w-5 h-5" /></button>
+          <button className="bg-gray-800 text-white p-2 rounded-lg hover:bg-gray-700 transition-colors"><Navigation className="w-5 h-5" /></button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const PromoterCard = ({ party }) => (
+    <div className="bg-gray-900 rounded-2xl overflow-hidden mb-4 border border-gray-800">
+      <div className="relative">
+        <img src={party.image} alt={party.name} className="w-full h-32 object-cover" />
+        <div className={`absolute top-3 right-3 bg-gradient-to-r ${getHeatColor(party.heatLevel)} px-3 py-1 rounded-full`}>
+          <span className="text-white font-bold text-sm">{party.heatLevel}°</span>
+        </div>
+        <div className="absolute top-3 left-3 bg-black bg-opacity-75 px-2 py-1 rounded text-white text-xs">Live Event</div>
+      </div>
+      <div className="p-4">
+        <div className="flex justify-between items-start mb-3">
+          <div>
+            <h3 className="text-white font-bold text-lg">{party.name}</h3>
+            <p className="text-gray-400">{party.venue}</p>
+            <p className="text-gray-500 text-sm">{party.address}</p>
+          </div>
+          <span className="bg-cyan-600 text-white px-2 py-1 rounded text-sm font-medium">{party.genre}</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 mb-3">
+          <div className="bg-green-900 bg-opacity-30 p-2 rounded-lg text-center">
+            <div className="text-green-400 font-bold text-lg">${party.revenue || 0}</div>
+            <div className="text-green-300 text-xs">Revenue</div>
+          </div>
+          <div className="bg-blue-900 bg-opacity-30 p-2 rounded-lg text-center">
+            <div className="text-blue-400 font-bold text-lg">{party.ticketsSold || 0}/{party.capacity || 0}</div>
+            <div className="text-blue-300 text-xs">Capacity</div>
+          </div>
+          <div className="bg-cyan-900 bg-opacity-30 p-2 rounded-lg text-center">
+            <div className="text-cyan-400 font-bold text-lg">{Math.round(((party.ticketsSold || 0) / (party.capacity || 1)) * 100)}%</div>
+            <div className="text-cyan-300 text-xs">Sold</div>
+          </div>
+        </div>
+        <div className="flex gap-3 mb-3 text-sm">
+          <div className="flex items-center text-orange-400">🍾 {party.bottleService || 0} Bottles</div>
+          <div className="flex items-center text-pink-400">📋 {party.reservations || 0} Reservations</div>
+        </div>
+        <div className="flex gap-2">
+          <button className="flex-1 bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-2 px-3 rounded-lg font-medium text-sm shadow-lg">📊 Analytics</button>
+          <button className="flex-1 bg-gradient-to-r from-blue-600 to-blue-500 text-white py-2 px-3 rounded-lg font-medium text-sm shadow-lg">✏️ Manage</button>
+          <button className="bg-gray-800 text-white p-2 rounded-lg hover:bg-gray-700 transition-colors"><Share2 className="w-4 h-4" /></button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const PromoterDashboard = () => (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-white mb-3">Dashboard Overview</h2>
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          <div className="bg-gradient-to-br from-cyan-900 to-blue-800 p-4 rounded-xl shadow-lg">
+            <div className="text-cyan-200 text-sm">Total Revenue</div>
+            <div className="text-white text-2xl font-bold">${promoterStats.totalRevenue.toLocaleString()}</div>
+            <div className="text-cyan-300 text-xs">+{promoterStats.weeklyGrowth}% this week</div>
+          </div>
+          <div className="bg-gradient-to-br from-blue-900 to-blue-800 p-4 rounded-xl shadow-lg">
+            <div className="text-blue-200 text-sm">Tickets Sold</div>
+            <div className="text-white text-2xl font-bold">{promoterStats.totalTicketsSold}</div>
+            <div className="text-blue-300 text-xs">Avg {promoterStats.avgCapacity}% capacity</div>
+          </div>
+        </div>
+        <div className="bg-gray-800 p-4 rounded-xl">
+          <div className="flex justify-between items-center">
+            <div>
+              <div className="text-white font-medium">Top Performing Event</div>
+              <div className="text-cyan-400">{promoterStats.topEvent}</div>
+            </div>
+            <div className="text-right">
+              <div className="text-green-400 font-bold">🔥 Hot</div>
+              <div className="text-gray-400 text-sm">98% capacity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mb-6">
+        <h3 className="text-white font-medium mb-3">Quick Actions</h3>
+        <div className="grid grid-cols-2 gap-3">
+          <button className="bg-gradient-to-r from-cyan-600 to-blue-500 p-3 rounded-lg text-white font-medium shadow-lg">🎫 Sell Tickets</button>
+          <button className="bg-gradient-to-r from-blue-600 to-blue-500 p-3 rounded-lg text-white font-medium shadow-lg">📋 Reservations</button>
+          <button className="bg-gradient-to-r from-cyan-600 to-cyan-500 p-3 rounded-lg text-white font-medium shadow-lg">🍾 Bottle Service</button>
+          <button className="bg-gradient-to-r from-blue-600 to-cyan-500 p-3 rounded-lg text-white font-medium shadow-lg">📊 Analytics</button>
+        </div>
+      </div>
+      <div>
+        <h3 className="text-white font-medium mb-3">Your Active Events</h3>
+        {parties.filter(party => party.ticketsSold !== undefined).map(party => (
+          <PromoterCard key={party.id} party={party} />
+        ))}
+      </div>
+    </div>
+  );
+
+  if (selectedParty) {
+    return (
+      <div className="bg-gray-900 text-white min-h-screen">
+        <div className="relative">
+          <img src={selectedParty.image} alt={selectedParty.name} className="w-full h-64 object-cover" />
+          <button onClick={() => setSelectedParty(null)} className="absolute top-4 left-4 bg-black bg-opacity-50 text-white p-2 rounded-full">←</button>
+          <div className={`absolute top-4 right-4 bg-gradient-to-r ${getHeatColor(selectedParty.heatLevel)} px-4 py-2 rounded-full`}>
+            <span className="text-white font-bold">{selectedParty.heatLevel}° HOT</span>
+          </div>
+        </div>
+        <div className="p-6">
+          <h1 className="text-3xl font-bold mb-2">{selectedParty.name}</h1>
+          <h2 className="text-xl text-gray-300 mb-4">{selectedParty.venue}</h2>
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            <div className="bg-gray-800 p-4 rounded-lg">
+              <div className="text-2xl font-bold text-cyan-400">{selectedParty.attendees}</div>
+              <div className="text-gray-400">People Going</div>
+            </div>
+            <div className="bg-gray-800 p-4 rounded-lg">
+              <div className="text-2xl font-bold text-green-400">${selectedParty.coverCharge}</div>
+              <div className="text-gray-400">Cover Charge</div>
+            </div>
+          </div>
+          <div className="space-y-4 mb-6">
+            <div className="flex items-center"><Clock className="w-5 h-5 text-blue-400 mr-3" /><span>{selectedParty.startTime} - {selectedParty.endTime}</span></div>
+            <div className="flex items-center"><MapPin className="w-5 h-5 text-red-400 mr-3" /><span>{selectedParty.distance} away</span></div>
+            <div className="flex items-center"><Music className="w-5 h-5 text-cyan-400 mr-3" /><span>{selectedParty.dj} • {selectedParty.genre}</span></div>
+          </div>
+          <div className="bg-gray-800 p-4 rounded-lg mb-6">
+            <h3 className="font-bold mb-2">Tonight's Special</h3>
+            <p className="text-green-400">{selectedParty.drinks}</p>
+          </div>
+          <div className="bg-gray-800 p-4 rounded-lg mb-6">
+            <h3 className="font-bold mb-2">Friends Going ({selectedParty.friendsGoing.length})</h3>
+            <div className="flex flex-wrap gap-2">
+              {selectedParty.friendsGoing.map((friend, index) => (
+                <span key={index} className="bg-blue-600 px-3 py-1 rounded-full text-sm">{friend}</span>
+              ))}
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <button className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 py-3 rounded-lg font-bold shadow-lg">I'M GOING! 🎉</button>
+            <button className="bg-gray-800 p-3 rounded-lg hover:bg-gray-700 transition-colors"><Share2 className="w-6 h-6" /></button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-black text-white min-h-screen">
+      <div className="bg-gradient-to-r from-cyan-500 via-blue-500 to-blue-600 p-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold mb-2 text-white">WTM</h1>
+            <p className="text-blue-100">
+              {isSignedIn && currentUser ? `What's the move, ${currentUser.displayName}?` : `What's the move in ${userLocation}?`}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            {isSignedIn ? (
+              <>
+                <div className="flex items-center gap-2">
+                  <span className={`text-sm transition-colors duration-300 ${userType === 'party-goer' ? 'text-white' : 'text-blue-200'}`}>🎉</span>
+                  <div onClick={() => setUserType(userType === 'party-goer' ? 'promoter' : 'party-goer')} className={`relative inline-flex h-6 w-11 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none ${userType === 'promoter' ? 'bg-gradient-to-r from-cyan-400 to-blue-500' : 'bg-gray-600'}`}>
+                    <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition-all duration-300 ease-in-out ${userType === 'promoter' ? 'translate-x-5' : 'translate-x-0'}`} />
+                  </div>
+                  <span className={`text-sm transition-colors duration-300 ${userType === 'promoter' ? 'text-white' : 'text-blue-200'}`}>🎪</span>
+                </div>
+                {userType === 'promoter' && (
+                  <button onClick={() => setShowAddEvent(true)} className="bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-full font-medium flex items-center gap-2 shadow-lg">
+                    <span className="text-lg">+</span>Add Event
+                  </button>
+                )}
+                <button onClick={handleSignOut} disabled={authLoading} className="bg-gray-800 hover:bg-gray-700 px-3 py-2 rounded-full text-sm transition-colors disabled:opacity-50 flex items-center gap-2">
+                  {authLoading ? <div className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin"></div> : 'Sign Out'}
+                </button>
+              </>
+            ) : (
+              <button onClick={() => setShowSignIn(true)} className="bg-
